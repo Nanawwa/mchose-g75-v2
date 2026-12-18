@@ -1,0 +1,534 @@
+{
+  "name": "MCHOSE G75 V2 (SMK)",
+  "vendorId": "0x3837",
+  "productId": "0x3016",
+  "lighting": "vialrgb",
+  "matrix": {
+    "rows": 6,
+    "cols": 16
+  },
+  "customKeycodes": [
+    {
+      "name": "FX_NEXT",
+      "title": "Next RGB Effect",
+      "shortName": "FX+"
+    },
+    {
+      "name": "FX_PREV",
+      "title": "Previous RGB Effect",
+      "shortName": "FX-"
+    },
+    {
+      "name": "BRI_UP",
+      "title": "RGB Brightness Up",
+      "shortName": "BRI+"
+    },
+    {
+      "name": "BRI_DN",
+      "title": "RGB Brightness Down",
+      "shortName": "BRI-"
+    },
+    {
+      "name": "SPD_UP",
+      "title": "RGB Speed Up",
+      "shortName": "SPD+"
+    },
+    {
+      "name": "SPD_DN",
+      "title": "RGB Speed Down",
+      "shortName": "SPD-"
+    },
+    {
+      "name": "CLR_NEXT",
+      "title": "Next RGB Color (0-6 Fixed, 7 Rainbow)",
+      "shortName": "CLR+"
+    },
+    {
+      "name": "DIR_TOG",
+      "title": "Toggle RGB Scroll Direction",
+      "shortName": "DIR"
+    },
+    {
+      "name": "LNK_BT1",
+      "title": "Bluetooth Slot 1 (Press Active Slot to Re-Pair)",
+      "shortName": "BT 1"
+    },
+    {
+      "name": "LNK_BT2",
+      "title": "Bluetooth Slot 2 (Press Active Slot to Re-Pair)",
+      "shortName": "BT 2"
+    },
+    {
+      "name": "LNK_BT3",
+      "title": "Bluetooth Slot 3 (Press Active Slot to Re-Pair)",
+      "shortName": "BT 3"
+    },
+    {
+      "name": "RF_PAIR",
+      "title": "Restart 2.4GHz / Bluetooth Pairing",
+      "shortName": "PAIR"
+    },
+    {
+      "name": "RF_DIAG",
+      "title": "Toggle Wireless Diagnostic Overlay (Keys 1-0)",
+      "shortName": "DIAG"
+    },
+    {
+      "name": "MACRO_TG",
+      "title": "Toggle Auto-Typing Keep-Awake Macro",
+      "shortName": "AUTO"
+    },
+    {
+      "name": "BAT_SHOW",
+      "title": "Show Battery Level Overlay (Keys 1-0)",
+      "shortName": "BAT"
+    },
+    {
+      "name": "WIN_LOCK",
+      "title": "Toggle Windows Key Lock",
+      "shortName": "WIN LK"
+    },
+    {
+      "name": "WASD_SWAP",
+      "title": "Toggle WASD / Arrow Keys Swap",
+      "shortName": "WASD"
+    },
+    {
+      "name": "OS_WIN",
+      "title": "Switch to Windows Mode",
+      "shortName": "WIN"
+    },
+    {
+      "name": "OS_ANDROID",
+      "title": "Switch to Android Mode",
+      "shortName": "AND"
+    },
+    {
+      "name": "OS_MAC",
+      "title": "Switch to Mac Mode (Swap Alt/Gui)",
+      "shortName": "MAC"
+    },
+    {
+      "name": "OS_IOS",
+      "title": "Switch to iOS Mode (Swap Alt/Gui)",
+      "shortName": "IOS"
+    },
+    {
+      "name": "FACTORY_RST",
+      "title": "Factory Reset (Hold 2s)",
+      "shortName": "RESET"
+    },
+    {
+      "name": "IND_STATUS",
+      "title": "Toggle the Esc/F1 status indicator",
+      "shortName": "Ind\nStat"
+    },
+    {
+      "name": "IND_CAPS",
+      "title": "Toggle the Caps Lock indicator",
+      "shortName": "Ind\nCaps"
+    },
+    {
+      "name": "IND_CHARGE",
+      "title": "Toggle the charging / low battery indicator",
+      "shortName": "Ind\nChg"
+    },
+    {
+      "name": "SIDE_MODE",
+      "title": "Side Light Mode",
+      "shortName": "Side Mode"
+    },
+    {
+      "name": "SIDE_COLOR",
+      "title": "Side Light Color",
+      "shortName": "Side Color"
+    },
+    {
+      "name": "SIDE_BRI_UP",
+      "title": "Side Light Brightness Up",
+      "shortName": "Side Bright+"
+    },
+    {
+      "name": "SIDE_BRI_DN",
+      "title": "Side Light Brightness Down",
+      "shortName": "Side Bright-"
+    },
+    {
+      "name": "SIDE_SPD_UP",
+      "title": "Side Light Speed Up",
+      "shortName": "Side Speed+"
+    },
+    {
+      "name": "SIDE_SPD_DN",
+      "title": "Side Light Speed Down",
+      "shortName": "Side Speed-"
+    },
+    {
+      "name": "SIDE_TOG",
+      "title": "Side Light On/Off",
+      "shortName": "Side On/Off"
+    }
+  ],
+  "layouts": {
+    "keymap": [
+      [
+        "0,0",
+        {
+          "x": 0.38
+        },
+        "0,1",
+        {
+          "x": 0.09
+        },
+        "0,2",
+        {
+          "x": 0.1
+        },
+        "0,3",
+        {
+          "x": 0.09
+        },
+        "0,4",
+        {
+          "x": 0.29
+        },
+        "0,5",
+        {
+          "x": 0.09
+        },
+        "0,6",
+        {
+          "x": 0.1
+        },
+        "0,7",
+        {
+          "x": 0.09
+        },
+        "0,8",
+        {
+          "x": 0.29
+        },
+        "0,9",
+        {
+          "x": 0.1
+        },
+        "0,10",
+        {
+          "x": 0.09
+        },
+        "0,11",
+        {
+          "x": 0.1
+        },
+        "0,12",
+        {
+          "x": 0.38
+        },
+        "0,13",
+        {
+          "x": 0.09
+        },
+        "0,15",
+        "0,0\n\n\n\n\n\n\n\n\ne",
+        "0,1\n\n\n\n\n\n\n\n\ne"
+      ],
+      [
+        {
+          "y": 0.38
+        },
+        "1,0",
+        {
+          "x": 0.09
+        },
+        "1,1",
+        {
+          "x": 0.1
+        },
+        "1,2",
+        {
+          "x": 0.09
+        },
+        "1,3",
+        {
+          "x": 0.1
+        },
+        "1,4",
+        {
+          "x": 0.09
+        },
+        "1,5",
+        {
+          "x": 0.1
+        },
+        "1,6",
+        {
+          "x": 0.09
+        },
+        "1,7",
+        {
+          "x": 0.1
+        },
+        "1,8",
+        {
+          "x": 0.09
+        },
+        "1,9",
+        {
+          "x": 0.1
+        },
+        "1,10",
+        {
+          "x": 0.09
+        },
+        "1,11",
+        {
+          "x": 0.1
+        },
+        "1,12",
+        {
+          "x": 0.09,
+          "w": 1.95
+        },
+        "1,13",
+        {
+          "x": 0.1
+        },
+        "1,15"
+      ],
+      [
+        {
+          "y": 0.1
+        },
+        {
+          "w": 1.43
+        },
+        "2,0",
+        {
+          "x": 0.09
+        },
+        "2,1",
+        {
+          "x": 0.1
+        },
+        "2,2",
+        {
+          "x": 0.09
+        },
+        "2,3",
+        {
+          "x": 0.1
+        },
+        "2,4",
+        {
+          "x": 0.09
+        },
+        "2,5",
+        {
+          "x": 0.1
+        },
+        "2,6",
+        {
+          "x": 0.09
+        },
+        "2,7",
+        {
+          "x": 0.1
+        },
+        "2,8",
+        {
+          "x": 0.09
+        },
+        "2,9",
+        {
+          "x": 0.1
+        },
+        "2,10",
+        {
+          "x": 0.09
+        },
+        "2,11",
+        {
+          "x": 0.1
+        },
+        "2,12",
+        {
+          "x": 0.09,
+          "w": 1.5
+        },
+        "2,13",
+        {
+          "x": 0.1,
+          "w": 1.02
+        },
+        "2,15"
+      ],
+      [
+        {
+          "y": 0.09
+        },
+        {
+          "w": 1.71
+        },
+        "3,0",
+        {
+          "x": 0.1
+        },
+        "3,1",
+        {
+          "x": 0.09
+        },
+        "3,2",
+        {
+          "x": 0.1
+        },
+        "3,3",
+        {
+          "x": 0.09
+        },
+        "3,4",
+        {
+          "x": 0.1
+        },
+        "3,5",
+        {
+          "x": 0.09
+        },
+        "3,6",
+        {
+          "x": 0.1
+        },
+        "3,7",
+        {
+          "x": 0.09
+        },
+        "3,8",
+        {
+          "x": 0.1
+        },
+        "3,9",
+        {
+          "x": 0.09
+        },
+        "3,10",
+        {
+          "x": 0.1
+        },
+        "3,11",
+        {
+          "x": 0.09,
+          "w": 2.33
+        },
+        "3,13",
+        {
+          "x": 0.1
+        },
+        "3,15"
+      ],
+      [
+        {
+          "y": 0.1
+        },
+        {
+          "w": 2.19
+        },
+        "4,0",
+        {
+          "x": 0.09
+        },
+        "4,1",
+        {
+          "x": 0.1
+        },
+        "4,2",
+        {
+          "x": 0.09
+        },
+        "4,3",
+        {
+          "x": 0.1
+        },
+        "4,4",
+        {
+          "x": 0.09
+        },
+        "4,5",
+        {
+          "x": 0.1
+        },
+        "4,6",
+        {
+          "x": 0.09
+        },
+        "4,7",
+        {
+          "x": 0.1
+        },
+        "4,8",
+        {
+          "x": 0.09
+        },
+        "4,9",
+        {
+          "x": 0.1
+        },
+        "4,10",
+        {
+          "x": 0.09,
+          "w": 1.86
+        },
+        "4,13",
+        {
+          "x": 0.1
+        },
+        "4,14",
+        "4,15"
+      ],
+      [
+        {
+          "y": 0.09
+        },
+        {
+          "w": 1.19
+        },
+        "5,0",
+        {
+          "x": 0.09,
+          "w": 1.19
+        },
+        "5,1",
+        {
+          "x": 0.1,
+          "w": 1.19
+        },
+        "5,2",
+        {
+          "x": 0.09,
+          "w": 6.81
+        },
+        "5,5",
+        {
+          "x": 0.1,
+          "w": 1.29
+        },
+        "5,8",
+        {
+          "x": 0.09,
+          "w": 1.29
+        },
+        "5,9",
+        {
+          "x": 0.66
+        },
+        "5,13",
+        {
+          "x": 0.1
+        },
+        "5,14",
+        {
+          "x": 0.09
+        },
+        "5,15"
+      ]
+    ]
+  }
+}

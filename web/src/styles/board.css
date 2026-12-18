@@ -1,0 +1,598 @@
+/* ==========================================================================
+   Keyboard visualisation: G75 V2 82-position board (81 keys + wheel press)
+   Layout units come from port_g75v2/g75v2_key_led_map.json. All key geometry is
+   percentage based; typography uses container query units (cqw) so the board
+   scales as one object.
+   ========================================================================== */
+
+.board-scroll {
+  width: 100%;
+  padding: 4px 2px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  min-width: 560px;
+  aspect-ratio: 18.96 / 7.62;
+  container-type: inline-size;
+}
+
+.board__case {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #dde5ef;
+  border-radius: 2.4cqw;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f6fa 100%);
+  box-shadow:
+    0 26px 45px -30px rgba(15, 23, 42, 0.42),
+    0 3px 8px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 #fff;
+}
+
+.board__case::before {
+  content: '';
+  position: absolute;
+  inset: 0.55cqw;
+  border: 1px solid rgba(203, 213, 225, 0.55);
+  border-radius: 1.9cqw;
+  pointer-events: none;
+}
+
+.board__aura {
+  position: absolute;
+  inset: 6% 4%;
+  z-index: 0;
+  border-radius: 22%;
+  background: radial-gradient(55% 70% at 50% 55%, var(--ambient, #38bdf8) 0%, transparent 72%);
+  opacity: var(--ambient-opacity, 0);
+  filter: blur(3.2cqw);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.board--lighting .board__case,
+.board--side .board__case {
+  border-color: rgba(148, 163, 184, 0.22);
+  background: linear-gradient(180deg, #121c30 0%, #090f1c 100%);
+  box-shadow:
+    0 30px 55px -28px rgba(2, 6, 23, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.board--lighting .board__case::before,
+.board--side .board__case::before {
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+/* ---------- keycaps ---------- */
+
+.keycap {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.2cqw 0.16cqw;
+  overflow: visible;
+  border: 1px solid #dbe3ee;
+  border-radius: 0.92cqw;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 68%, #eef2f8 100%);
+  color: #1e293b;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    0 0.16cqw 0 #d5deea,
+    0 0.42cqw 0.7cqw -0.3cqw rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 #fff;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    border-color 0.12s ease,
+    background 0.12s ease,
+    opacity 0.15s ease;
+}
+
+.keycap:hover {
+  z-index: 3;
+  border-color: #b9cbe6;
+  transform: translateY(-0.12cqw);
+}
+
+.keycap:focus-visible {
+  z-index: 4;
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.keycap__phys {
+  position: absolute;
+  top: 0.34cqw;
+  left: 0.44cqw;
+  max-width: calc(100% - 0.8cqw);
+  overflow: hidden;
+  color: #98a3b5;
+  font-size: clamp(6px, 1.05cqw, 10px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.keycap__phys.is-hidden {
+  opacity: 0;
+}
+
+.keycap__legend {
+  z-index: 1;
+  max-width: 112%;
+  margin-top: 0.46cqw;
+  overflow: visible;
+  color: #182235;
+  font-size: clamp(8.5px, 1.62cqw, 14px);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-overflow: clip;
+  pointer-events: none;
+}
+
+.board--keymap .keycap:not(.has-legend) .keycap__phys {
+  top: 50%;
+  left: 50%;
+  max-width: 92%;
+  color: #94a1b4;
+  font-size: clamp(8px, 1.4cqw, 12px);
+  transform: translate(-50%, -50%);
+}
+
+.keycap.is-trns {
+  border-style: dashed;
+  border-color: #d6dfeb;
+  background: repeating-linear-gradient(135deg, #fbfcfe 0 0.4cqw, #f1f4f9 0.4cqw 0.8cqw);
+  box-shadow: 0 0.14cqw 0 #e2e8f0;
+}
+
+.keycap.is-trns .keycap__legend {
+  color: #9aa6b8;
+  font-size: clamp(8px, 1.45cqw, 12px);
+}
+
+.keycap.is-no {
+  border-color: #e3e9f1;
+  background: #f5f7fa;
+  box-shadow: inset 0 0 0 1px #e8edf4;
+}
+
+.keycap.is-no .keycap__legend {
+  color: #a8b2c1;
+  font-size: clamp(8px, 1.45cqw, 12px);
+}
+
+.keycap[data-cat='custom'] .keycap__legend {
+  color: #5b45d6;
+  font-size: clamp(7px, 1.36cqw, 11px);
+}
+
+.keycap[data-cat='layer'] .keycap__legend {
+  color: #0b4fcf;
+}
+
+.keycap[data-cat='media'] .keycap__legend {
+  color: #0e7490;
+}
+
+.keycap[data-cat='special'] .keycap__legend {
+  color: #94a1b4;
+}
+
+.keycap__dot {
+  position: absolute;
+  top: 0.3cqw;
+  right: 0.32cqw;
+  width: 0.42cqw;
+  height: 0.42cqw;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 0.12cqw rgba(255, 255, 255, 0.9);
+}
+
+.keycap.is-selected {
+  z-index: 5;
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 0.18cqw var(--accent),
+    0 0 0 0.5cqw rgba(11, 92, 255, 0.18),
+    0 0.4cqw 0.9cqw -0.2cqw rgba(11, 92, 255, 0.5);
+  transform: translateY(-0.14cqw);
+}
+
+.keycap.is-selected .keycap__legend {
+  color: var(--accent-700);
+}
+
+.keycap.is-pressed {
+  z-index: 4;
+  border-color: #0b5cff;
+  background: linear-gradient(180deg, #e9f2ff 0%, #d5e5ff 100%);
+  box-shadow:
+    0 0 0 0.22cqw rgba(11, 92, 255, 0.35),
+    0 0.2cqw 0.6cqw rgba(11, 92, 255, 0.35);
+  transform: translateY(0.08cqw);
+}
+
+.keycap.is-dim {
+  opacity: 0.28;
+  filter: saturate(0.5);
+}
+
+.keycap.is-dim:hover,
+.keycap.is-dim.is-selected {
+  opacity: 1;
+  filter: none;
+}
+
+/* ---------- dark (lighting / side) keycaps ---------- */
+
+.keycap--dark {
+  overflow: hidden;
+  border-color: rgba(148, 163, 184, 0.16);
+  background: linear-gradient(180deg, #202b40 0%, #141d2e 100%);
+  color: #cbd5e1;
+  box-shadow:
+    0 0.16cqw 0 #060b15,
+    0 0.42cqw 0.7cqw -0.3cqw rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.keycap--dark:hover {
+  border-color: rgba(148, 163, 184, 0.42);
+}
+
+.keycap--dark .keycap__phys {
+  position: static;
+  top: auto;
+  left: auto;
+  z-index: 2;
+  max-width: 96%;
+  color: rgba(226, 232, 240, 0.9);
+  font-size: clamp(7px, 1.25cqw, 11px);
+  font-weight: 600;
+  letter-spacing: 0;
+  transform: none;
+  text-shadow: 0 1px 2px rgba(2, 6, 23, 0.55);
+}
+
+.keycap__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--kc, #38bdf8);
+  opacity: 0;
+  pointer-events: none;
+  animation:
+    var(--kanim, none) var(--kdur, 3s) ease-in-out var(--kdelay, 0s) infinite,
+    var(--khue, none) 7s linear infinite;
+}
+
+.keycap--lit .keycap__glow {
+  opacity: var(--kglow, 0.85);
+}
+
+.keycap--lit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, transparent 42%, rgba(2, 6, 23, 0.24) 100%);
+  pointer-events: none;
+}
+
+.board--static .keycap__glow {
+  animation: none !important;
+  filter: none !important;
+}
+
+.board--static .keycap--lit .keycap__glow {
+  opacity: var(--kglow, 0.85);
+}
+
+.board--loading .keycap,
+.board--loading .knob {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- knob / wheel ---------- */
+
+.knob {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.knob:hover .knob__ring {
+  filter: brightness(1.08);
+}
+
+.knob.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: -7%;
+  border: 0.16cqw solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.34cqw rgba(11, 92, 255, 0.18);
+  pointer-events: none;
+}
+
+.knob__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ring-color, #d7e0ec);
+  opacity: var(--ring-opacity, 1);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 0.58cqw), #000 calc(100% - 0.55cqw));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 0.58cqw), #000 calc(100% - 0.55cqw));
+  transition: opacity 0.25s ease;
+}
+
+.knob__ring.ring--keymap {
+  background: conic-gradient(from 210deg, #e3eaf4, #f8fafc, #c9d6e8, #e3eaf4);
+  opacity: 1;
+}
+
+.knob__ring.ring--solid {
+  background: var(--ring-color, #38bdf8);
+  opacity: var(--ring-opacity, 1);
+}
+
+.knob__ring.ring--rainbow {
+  background: conic-gradient(from 0deg, #ff5a5a, #ffb347, #ffe66d, #7ee787, #53c8ff, #6a7cff, #d67bff, #ff5a5a);
+  opacity: 1;
+  animation: side-spin var(--ring-dur, 6s) linear infinite;
+}
+
+.knob__ring.ring--breath {
+  background: var(--ring-color, #38bdf8);
+  animation: side-breathe var(--ring-dur, 3s) ease-in-out infinite;
+}
+
+.knob__ring.ring--off {
+  background: var(--ring-color, #64748b);
+  opacity: 0.14;
+}
+
+.knob__ring.ring--passthrough {
+  background: conic-gradient(from 0deg, #dbe7f5, #eef4fb, #dbe7f5);
+  opacity: 0.6;
+  animation: side-spin 14s linear infinite;
+}
+
+.knob__wheel {
+  position: relative;
+  z-index: 1;
+  width: 64%;
+  height: 64%;
+  border: 1px solid #c3cfdf;
+  border-radius: 50%;
+  background: repeating-linear-gradient(90deg, #c7d2e0 0 0.16cqw, #f7f9fc 0.16cqw 0.36cqw);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 0.18cqw 0.4cqw rgba(15, 23, 42, 0.24);
+}
+
+.knob--lighting .knob__wheel,
+.knob--side .knob__wheel {
+  border-color: #334155;
+  background: repeating-linear-gradient(90deg, #070c16 0 0.16cqw, #1f2c43 0.16cqw 0.36cqw);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 0.2cqw 0.5cqw rgba(0, 0, 0, 0.6);
+}
+
+.knob__dot {
+  position: absolute;
+  top: 0.05cqw;
+  right: 0.05cqw;
+  width: 0.44cqw;
+  height: 0.44cqw;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 0 0.12cqw rgba(255, 255, 255, 0.9);
+}
+
+.knob__legend {
+  position: absolute;
+  top: 104%;
+  left: 50%;
+  color: #94a1b4;
+  font-size: clamp(6.5px, 0.95cqw, 9px);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* ---------- keyframes for the lighting preview ---------- */
+
+@keyframes board-wave {
+  0%,
+  100% {
+    opacity: calc(var(--kglow, 0.85) * 0.25);
+  }
+  50% {
+    opacity: var(--kglow, 0.85);
+  }
+}
+
+@keyframes board-breathe {
+  0%,
+  100% {
+    opacity: calc(var(--kglow, 0.85) * 0.35);
+  }
+  50% {
+    opacity: var(--kglow, 0.85);
+  }
+}
+
+@keyframes board-twinkle {
+  0%,
+  62%,
+  100% {
+    opacity: 0.14;
+  }
+  8% {
+    opacity: var(--kglow, 0.85);
+  }
+  16% {
+    opacity: 0.28;
+  }
+  24% {
+    opacity: var(--kglow, 0.85);
+  }
+}
+
+@keyframes board-reactive {
+  0% {
+    opacity: var(--kglow, 0.85);
+  }
+  45% {
+    opacity: calc(var(--kglow, 0.85) * 0.35);
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes board-ripple {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  18% {
+    opacity: var(--kglow, 0.85);
+  }
+  46% {
+    opacity: calc(var(--kglow, 0.85) * 0.45);
+  }
+  70% {
+    opacity: 0.22;
+  }
+}
+
+@keyframes board-hue {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+@keyframes side-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes side-breathe {
+  0%,
+  100% {
+    opacity: calc(var(--ring-opacity, 0.8) * 0.3);
+  }
+  50% {
+    opacity: var(--ring-opacity, 0.8);
+  }
+}
+
+@keyframes fxShift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes fxPulse {
+  0%,
+  100% {
+    filter: brightness(1);
+    background-position: 0% 50%;
+  }
+  50% {
+    filter: brightness(1.22);
+    background-position: 100% 50%;
+  }
+}
+
+/* ---------- board overlays ---------- */
+
+.board-card__stage {
+  position: relative;
+  padding: 18px 18px 8px;
+  border: 1px solid #e5ebf3;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f6f8fc 0%, #eef2f8 100%);
+}
+
+.board-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(248, 250, 252, 0.96);
+  color: var(--ink-2);
+  text-align: center;
+  animation: fadeIn 0.15s ease both;
+}
+
+.board-overlay strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.board-overlay span {
+  max-width: 440px;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.board-overlay svg {
+  color: var(--accent);
+}
+
+.board-overlay--error {
+  background: rgba(255, 248, 247, 0.9);
+}
+
+.board-overlay--error svg,
+.board-overlay--error strong {
+  color: #b42318;
+}

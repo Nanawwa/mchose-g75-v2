@@ -1,0 +1,17 @@
+# Web build output
+web/node_modules/
+web/dist/
+web/.vite/
+web/release/
+
+# Python
+__pycache__/
+*.pyc
+
+# Runtime / flashing output
+backups/
+*.log
+
+# Firmware build output
+firmware/build/
+firmware/build-*/
